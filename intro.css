@@ -1,0 +1,252 @@
+
+/* ========================================
+   2026 - CINEMATIC INTRODUCTION
+   ======================================== */
+
+body.intro-active {
+    overflow: hidden;
+}
+
+#cinematic-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: auto;
+    padding: 25px;
+    background: radial-gradient(
+        ellipse at center,
+        #30251a 0%,
+        #15110d 40%,
+        #050505 85%
+    );
+    transition: opacity 1.2s ease,
+                transform 1.2s ease;
+}
+
+.intro-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+    text-align: center;
+}
+
+.intro-label {
+    color: #d4b483;
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 35px;
+    animation: introReveal 1.5s ease both;
+}
+
+.intro-line-one {
+    color: #f5efe6;
+    font-size: clamp(20px, 3vw, 32px);
+    animation: introReveal 1.5s 0.5s both;
+}
+
+.intro-line-two {
+    color: #d4b483;
+    font-size: clamp(18px, 2.5vw, 28px);
+    font-style: italic;
+    animation: introReveal 1.5s 1s both;
+}
+
+.intro-year {
+    color: #d4b483;
+    font-size: clamp(85px, 18vw, 210px);
+    font-weight: normal;
+    letter-spacing: 8px;
+    line-height: 1.1;
+    margin: 20px 0;
+    text-shadow:
+        0 0 25px rgba(212,180,131,0.3),
+        0 0 70px rgba(212,180,131,0.2);
+    animation: introReveal 2s 1.4s both;
+}
+
+.intro-title {
+    color: #f5efe6;
+    font-size: clamp(30px, 5vw, 65px);
+    font-weight: normal;
+    line-height: 1.2;
+    animation: introReveal 1.5s 2s both;
+}
+
+.intro-author {
+    color: #b8afa3;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-top: 25px;
+    animation: introReveal 1.5s 2.4s both;
+}
+
+/* ENTRY BUTTONS */
+
+.intro-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-top: 35px;
+    animation: introReveal 1.5s 2.8s both;
+}
+
+#enter-world {
+    color: #d4b483;
+    background: rgba(212,180,131,0.05);
+    border: 1px solid #d4b483;
+    padding: 16px 40px;
+    font-size: 15px;
+    letter-spacing: 2px;
+    border-radius: 3px;
+    transition: all 0.4s ease;
+}
+
+#enter-world:hover {
+    background: #d4b483;
+    color: #090909;
+    box-shadow: 0 0 35px rgba(212,180,131,0.4);
+}
+
+#enter-silent {
+    background: transparent;
+    border: none;
+    color: #b8afa3;
+    font-size: 12px;
+    padding: 10px;
+    letter-spacing: 1px;
+}
+
+#enter-silent:hover {
+    color: #d4b483;
+}
+
+.intro-footer {
+    color: #d4b483;
+    font-size: 9px;
+    letter-spacing: 4px;
+    margin-top: 35px;
+    animation: introReveal 1.5s 3s both;
+}
+
+/* FLOATING GOLDEN PARTICLES */
+
+.intro-particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.gold-particle {
+    position: absolute;
+    display: block;
+    background: #d4b483;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #d4b483;
+    opacity: 0;
+    animation: floatGold 12s linear infinite;
+}
+
+@keyframes floatGold {
+
+    0% {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    25% {
+        opacity: 0.7;
+    }
+
+    75% {
+        opacity: 0.4;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-150px);
+    }
+
+}
+
+/* CINEMATIC TEXT REVEAL */
+
+@keyframes introReveal {
+
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* EXIT TRANSITION */
+
+#cinematic-intro.intro-exit {
+    opacity: 0;
+    transform: scale(1.04);
+    pointer-events: none;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+
+    #cinematic-intro {
+        padding: 20px;
+    }
+
+    .intro-label {
+        font-size: 9px;
+        letter-spacing: 3px;
+        margin-bottom: 25px;
+    }
+
+    .intro-year {
+        letter-spacing: 3px;
+    }
+
+    .intro-author {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .intro-footer {
+        letter-spacing: 2px;
+        font-size: 8px;
+    }
+
+    #enter-world {
+        padding: 14px 28px;
+    }
+
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #cinematic-intro,
+    #cinematic-intro * {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .gold-particle {
+        opacity: 0.35;
+    }
+
+}
+
+/* END OF CINEMATIC INTRODUCTION */

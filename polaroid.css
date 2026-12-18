@@ -1,0 +1,198 @@
+
+/* =====================================
+   2026 - POLAROID MEMORY WALL
+   ===================================== */
+
+#memories {
+    position: relative;
+    background: radial-gradient(
+        ellipse at center,
+        #211a13 0%,
+        #0b0b0b 75%
+    );
+}
+
+/* SCRAPBOOK GALLERY */
+
+#memories .photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(220px, 1fr)
+    );
+    gap: 40px 30px;
+    max-width: 1150px;
+    margin: 65px auto;
+    padding: 20px;
+    align-items: start;
+}
+
+/* VINTAGE POLAROID FRAME */
+
+#memories .photo-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    aspect-ratio: auto;
+    background: #f2eadc;
+    padding: 12px 12px 18px;
+    border: none;
+    border-radius: 2px;
+    overflow: visible;
+    cursor: pointer;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    transition: transform 0.4s ease,
+                box-shadow 0.4s ease;
+}
+
+/* NATURAL PHOTO ROTATIONS */
+
+#memories .photo-card:nth-child(4n+1) {
+    transform: rotate(-4deg);
+}
+
+#memories .photo-card:nth-child(4n+2) {
+    transform: rotate(3deg);
+}
+
+#memories .photo-card:nth-child(4n+3) {
+    transform: rotate(-2deg);
+}
+
+#memories .photo-card:nth-child(4n+4) {
+    transform: rotate(4deg);
+}
+
+/* PHOTOGRAPH APPEARANCE */
+
+#memories .photo-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 0;
+    filter: sepia(8%) saturate(90%);
+    transition: filter 0.4s ease;
+}
+
+/* HOVER EFFECT */
+
+#memories .photo-card:hover,
+#memories .photo-card:focus-visible {
+    transform: rotate(0deg) scale(1.06);
+    z-index: 5;
+    box-shadow: 0 18px 45px rgba(0,0,0,0.65);
+}
+
+#memories .photo-card:hover img {
+    transform: none;
+    filter: sepia(0%) saturate(100%);
+}
+
+/* HANDWRITTEN STYLE CAPTIONS */
+
+.polaroid-caption {
+    display: block;
+    color: #514333;
+    font-family: "Segoe Print",
+                 "Bradley Hand",
+                 cursive;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+    margin-top: 15px;
+    padding: 0 4px;
+}
+
+.polaroid-number {
+    display: block;
+    color: #897967;
+    font-family: Georgia, serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-align: center;
+    margin-top: 8px;
+}
+
+/* DECORATIVE TAPE */
+
+#memories .photo-card::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    width: 65px;
+    height: 22px;
+    background: rgba(212,180,131,0.65);
+    transform: translateX(-50%) rotate(-5deg);
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* SCRAPBOOK ENDING */
+
+.polaroid-ending {
+    color: #d4b483 !important;
+    font-style: italic;
+    font-size: 23px !important;
+    text-align: center;
+    margin-top: 50px !important;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+
+    #memories .photo-gallery {
+        grid-template-columns: repeat(
+            2, minmax(0, 1fr)
+        );
+        gap: 25px 15px;
+        padding: 10px;
+        margin: 40px auto;
+    }
+
+    #memories .photo-card {
+        padding: 7px 7px 12px;
+    }
+
+    #memories .photo-card:nth-child(odd) {
+        transform: rotate(-2deg);
+    }
+
+    #memories .photo-card:nth-child(even) {
+        transform: rotate(2deg);
+    }
+
+    #memories .photo-card:hover,
+    #memories .photo-card:focus-visible {
+        transform: rotate(0deg);
+    }
+
+    .polaroid-caption {
+        font-size: 11px;
+    }
+
+    .polaroid-number {
+        font-size: 9px;
+    }
+
+    #memories .photo-card::before {
+        width: 45px;
+        height: 16px;
+        top: -7px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #memories .photo-card,
+    #memories .photo-card img {
+        transition: none;
+    }
+}
+
+/* END OF POLAROID MEMORY WALL */
